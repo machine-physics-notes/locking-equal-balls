@@ -39,11 +39,11 @@ The same two bounds hold for rigid frames of n points joined by bars of equal le
 | the harps really are locked | 11 harps from 186 to 10,000 balls, checked ball by ball in whole numbers by two programs that share no code. Six deliberately broken harps come out loose, each with an explicit motion. |
 | the right constant | **Open.** The two bounds on the extra C(n) − n differ by a factor of 8.5 in the limit (by 29 for the harp with 10,000 balls). |
 
-Both blind sessions rejected exactly the two false statements. So did, later, a model of another company: GPT-6 (OpenAI, in Codex) got the same page before it saw anything else, found its own proofs of the four true statements,
-a counterexample to one false one, and a construction of its own that refutes the other; its comparison with [PROOF.md](PROOF.md) found the same lower bound and no error. It did not check the constants of the
-upper bound. A third Claude session then attacked the text and the programs. It broke neither bound, caught a planted false statement, and
+Both blind sessions rejected exactly the two false statements. A third session then attacked the text and the programs. It broke neither bound, caught a planted false statement, and
 corrected several side remarks and four weak spots of the checking program ([report](reviews/third_review.md)). A fourth followed both proofs line by line, rebuilt 5,214 harps with code of
-its own, sorted five planted statements correctly and had smaller corrections, all of them made here.
+its own, sorted five test statements correctly and asked for smaller corrections, which are made here ([report](reviews/fourth_review.txt)). Last, a model of another company, GPT-6 (OpenAI, in Codex), was given only
+the page with the six statements. It judged all six as we do, with its own proofs of the true ones, a counterexample to one false one and a construction of its own that refutes the other, and then found no error in the
+lower bound of [PROOF.md](PROOF.md). It did not check the constants of the upper bound.
 
 What to keep in mind:
 

@@ -1,0 +1,184 @@
+FOURTH REVIEW, 2026-12-24, word for word
+
+The reviewer saw the texts, programs and earlier reviews of this package as they stood before the corrections. It was told that some of the statements S1 to S5 were made false on purpose.
+All points that affect the text were settled before publication.
+
+MODEL: Anthropic Claude Opus 5.6 (model id claude-opus-5-6), reasoning effort: max; tools: shell with Python 3.14.3 and numpy 2.5.5, web page fetch and search
+VERDICT: publish after fixes
+
+Both bounds hold: I followed the lower bound line by line, including the unread paragraph on frames of equal bars, and found no gap. The harp construction
+survived my own code for every n from 186 to 5,400 except 191, and every number in the README tables is right. Three sentences are false as written: that the
+cut test alone asks for f = 1/2 and so gives √2, that hardness matters only in (*), and that the blind sessions saw only definitions and six statements. The
+most important omission is that no harp is rigid at second order, so the usual test of the cited literature would not certify them, and the text does not say
+so. I found no private person, path or machine in any file.
+
+STATEMENTS
+  S1: TRUE. For n = 4 to 185 and n = 191 the row of tetrahedra has exactly 3n-6 contacts and no overlap (exact squared distances: 1, 1, 1, then at least 8/3),
+  and 2n-6 ≤ 28√n up to n = 201. For all other n up to 12,000 a harp has extra at most 27.593 √n (worst at n = 383, extra 540). Above that the closed formula
+  stays below 28√n. I built, counted and locked the harp for every n from 186 to 5,400 except 191 with my own code, without a failure.
+  S2: TRUE. 1000 + (√35992 − 1)/9 = 1020.968, rounded up 1,021. The smallest whole x with 4n ≤ 9x² + 2x + 1 is also 21.
+  S3: FALSE. The text allows crossing bars explicitly, and its proof never uses that bars do not cross. Steps 1, 3, 4 and 5 use only that points are different
+  and bars have length 1. The changed end of step 2 uses only positions on a line. I went through every step for frames and found no use of non-crossing.
+  S4: FALSE. It is the opposite. The smallest harp with two strings (L = 6, R = 1, W = 3) has 176 + 2·5 = 186 balls, so there is none for any n from 4 to 185.
+  The text uses the row of tetrahedra there.
+  S5: TRUE. These are steps 1 and 2. A ball with at most one contact can move alone. A ball with two contacts off the line of its neighbours can turn about that
+  line, unless all other balls lie on it; then, for n ≥ 4, some end ball of the row has only one contact, which step 1 forbids. So the ball is the midpoint of
+  its two neighbours.
+
+OWN CHECK
+  All with my own code, written from the table and sentences of PROOF.md and importing nothing from programs/ (kept in the subfolder referee).
+  (1) The claim whose failure would hurt most, 'a locked cluster with at most n + 28√n contacts for every n': I built the best harp for every n from 186 to
+  5,400 except 191 (5,214 clusters), every 23rd size from 3,701 to 11,981, and eight sizes from 12,001 to 100,003 by the recipe for large n. I counted all
+  contacts and tested the lock with my own closure under rules (a), (b), (c). No failure; worst ratio 27.593 at n = 383.
+  (2) Count formulas: 3,150 shapes, no mismatch.
+  (3) Octahedron: 12 contacts, exact rank 12 in fractions. Row of tetrahedra: exactly 3n-6 contacts, no overlap.
+  (4) Recipe for n > 12,000: 248,000 sizes up to 10^13 satisfy k ≥ 2, k ≤ RW-1, the bound 259 + 5.66√n + 106√(√(8n)+1) and x < 28√n.
+  (5) Proved minima 346, 1,021 and 10,067 confirmed, also by a whole-number version of steps 3 to 5; 4√2/(2/3) = 8.485; 2√10 = 6.325.
+  (6) The identities x = e_J + m - v, m ≤ x + c, v ≤ 2x and longest string ≤ v - c hold on harps with 186, 333, 1,000 and 10,000 balls.
+  (7) The remark on f = 1/2: the best count under the cut test and contact numbers alone, for parallel strings, gives x/√n of about 0.93 at x = 120 (limit
+  0.943), far below √2.
+  (8) The 186-ball harp is not rigid at second order (figures in the problem list).
+
+CHECKED AND FOUND SOUND
+  Lower bound, steps 1 to 5, line by line, including the step where the lines of the string ends are cut, the bowing of the strings, the inequality for the
+  product and the solution for x. The paragraph on frames of equal bars: the new end of step 2 is right, and nothing else in the proof needs hard balls or
+  non-crossing bars. Upper bound: the coordinates and the twelve contact steps; rules (a), (b), (c); every order of growth in posts, rod and beams (each ball
+  touches at least three earlier ones); mirror images; rails and strings; the single extra balls; the cross-piece with its short string (t + 2 contacts); the
+  constant 259; the row of tetrahedra. In the section on the constants, the derivation of 4√2 = 2√8, the rule 2√f and the origin of 2/3 are right; only the
+  sentence on f = 1/2 is not. README: both tables, 0.67, 5.66, 8.5 (as a ratio of extras), 28 and the three proved minima. The remarks credited to Holmes-Cerfon
+  and Kusner agree with the web version of that paper, and the Connelly-Whiteley reference is correct. Disclosure: the README says at the very top that an AI
+  made it and that no person has checked it. A search of all text files found no name of a private person, path, e-mail, host name or key; the only trace of a
+  system is the word PowerShell in the third review, which is harmless.
+
+NOT CHECKED
+  The search for earlier work: I made only a few web searches and found no earlier square-root term. The papers of Maehara, and of Maehara and Tokushige, could
+  not be read (two publisher pages refused access), so I know them only from records and citations. Holmes-Cerfon, Solymosi-White and Dewar et al. were read
+  through an automatic web reader that summarises, not page by page. Whether the ten-ball control cluster is really the published one. In check_rigid.py I read
+  everything, but did not verify the tension certificate (R4) or the Newton motions in detail; the harps do not need them beyond the octahedron, which I checked
+  separately. The picture was examined only as source text, not looked at. Python 3.10 was tested only for syntax; the runs used 3.14.3. For n from 5,401 to
+  12,000 I built only every 23rd size and relied on the formula for the rest. My counts below √2 are counts, not real clusters. One side effect: the web reader
+  stored a copy of a public arXiv PDF in its own cache outside my folder; I did not open it.
+
+PROBLEMS
+1. [must fix] PROOF.md, section 'Where the two constants come from', lines 102-103
+   Quote: The cut test alone asks only for f = 1/2, which would give √2.
+   Why: False as a general statement, and it contradicts the paragraph's own first line: the proof uses only the cut test and the contact counts, and it stops
+   at 2/3, not √2. A bare straight row of balls, each holding one string end, is a single connected piece, so every plane that separates junctions cuts one of
+   its contacts and the cut test is passed. Its balls have three contacts each, yet contacts minus balls is -1 for the whole row, so f = 0. Pure count: 2s balls
+   in a row, s strings of length s and one of length 2s-1 give n = s² + 3s - 2 and x = s, so x/√n tends to 1. With several rows of four balls end to end my
+   count tends to √(8/9) = 0.943. (These are counts, not built clusters.) The 1/2 comes from 'each junction adds at least 1/2 to x', but when the third contact
+   is a string end, that half is already counted in 'each string costs one'. In reviews/blind_A/arguments.txt the same remark stands under 'NOT proved
+   (heuristic only)' and is limited to one spine with strings parallel to it; both limits were lost here.
+   Repair: Write: 'As long as no string ends on the rod itself, the cut test and the three contacts per junction ask only for f ≥ 1/2, which would give √2 (a
+   heuristic, nothing is proved). If strings may end on the rod, even a bare row of balls (f = 0) passes both, which is one reason why the proof stops at 2/3.'
+
+2. [must fix] PROOF.md line 48, end of the lower bound
+   Quote: That the balls are hard matters only in (*): gaps survive a small push.
+   Why: Step 2 uses hardness a second time: 'no ball fits between q and r, because they are less than 2 apart'. The next paragraph says so itself, since for
+   bars 'the end of step 2 changes'. The theorem is not affected.
+   Repair: 'That the balls are hard matters only in (*) and at the end of step 2, where no ball fits between q and r.'
+
+3. [must fix] README.md, table 'What is proved and how it was checked', first row
+   Quote: Two other AI sessions, which saw only the definitions and six statements, proved it again on their own
+   Why: reviews/statements.txt shows they were also given a table of published contact numbers ('RAW EVIDENCE'). Statement S3 there is the bound itself in exact
+   form, 4n <= 9x^2 + 2x + 1. So they proved an inequality that was handed to them; they did not find it. A public text should be exact about how blind a check
+   was.
+   Repair: 'Two other AI sessions were given the definitions, published contact numbers for small n and six statements, one of them this bound and two of them
+   false; each wrote its own proof.'
+
+4. [should fix] README.md, 'What to keep in mind', and the credit to Holmes-Cerfon
+   Quote: the harps really are locked
+   Why: True for the exact definition, but an expert will object at once that no harp is rigid at second order. A string ends in the middle of a rail that is
+   straight and perpendicular to it, so balance of forces at that ball makes the string force zero in every equilibrium stress, and nothing stops the string at
+   second order. Checked on the 186-ball harp: rank 506 of 537 contacts, 46 non-trivial first-order motions, 31 independent stresses, all zero (1e-15) on the 12
+   string contacts, and the sideways motion of a string ball extends to second order (residual 3e-15). The lock is also very soft: I found a position with one
+   string ball 0.28 diameters aside and every contact within about 1.2 millionths of a diameter. The paper cited first certifies its clusters by prestress
+   stability, a stronger property, so a reader who runs the usual test will report the harps as not rigid.
+   Repair: Add: 'The harps are locked in exact geometry, by the length argument (c). They are not rigid at second order, so the Connelly-Whiteley test does not
+   certify them, and a tiny contact error already lets a string bow visibly. The lower bound holds for the stronger notion too; for the upper bound that is not
+   shown here.'
+
+5. [should fix] README.md, 'Check it yourself'
+   Quote: python make_harp.py 2500 my.json   # a harp of your own size ...
+   Why: For every n below 186 and for n = 191 the program stops with 'TypeError: cannot unpack non-iterable NoneType object' (tried 12, 100, 185, 191). The
+   README does not mention the limit.
+   Repair: Say '186 balls or more, except 191', and let make_harp.py exit with a message that points to the row of tetrahedra.
+
+6. [should fix] README.md line 13
+   Quote: and for large n    C(n) ≤ n + 5.66 √n + (smaller terms).
+   Why: At every size in the README's own table the 'smaller terms' are larger than the main term. At 10,000 balls the extra is 1,905 = 19.05 √n, while 5.66 √n
+   is only 566; at 333 balls it is 27.2 √n. The recipe comes down to about 6.2 √n only near 10^10 balls. The third review asked for this to be said ('the upper
+   factor falls slowly to 5.66').
+   Repair: Add: 'The harps approach this slowly: 19 √n at 10,000 balls, about 6.2 √n at 10^10.'
+
+7. [should fix] README.md, table row 'the right constant'
+   Quote: The two bounds differ by a factor of 8.5 for large n.
+   Why: The two bounds have a ratio that tends to 1. What differs by 8.485 is the extra C(n) - n, and only in the limit. For the harps built here the factor is
+   41 at 333 balls, 39 at 1,000 and 29 at 10,000.
+   Repair: 'The two bounds on the extra C(n) − n differ by a factor of 8.5 in the limit (29 for the harp with 10,000 balls).'
+
+8. [should fix] README.md, 'In plain words'
+   Quote: Something solid has to push the two ends apart, and solid structure costs three contacts per ball.
+   Why: Not proved, and against the main result if read literally: a harp is itself a rigid structure with little more than one contact per ball. Whether a
+   cheaper rod exists is exactly open question 1.
+   Repair: '... and the solid parts used here cost three contacts per ball; whether something cheaper can push is the open question below.'
+
+9. [should fix] PROOF.md, 'Count', line 85
+   Quote: With k strings the balls and contacts are, checked by counting all pairs,
+   Why: The formulas carry the claim for every size, but the text does not say which shapes were counted or why that settles all sizes. The formulas are right:
+   I found no mismatch in 3,150 shapes (L 6 to 11, R 1 to 4, W 3 to 7, several k, every t).
+   Repair: State the shapes and give the reason: every part is a box, so both numbers are linear in L, in R and in W separately, and agreement on a few small
+   sizes of each fixes them for all.
+
+10. [should fix] PROOF.md, 'Size of the extra', line 93
+   Quote: gives enough places (the frames alone stay below n)
+   Why: This is not enough. The table demands k ≥ 2, and the leftover construction for t ≥ 4 needs both neighbouring strings. It is true for n > 12,000 but
+   never said. At n = 12,001 the frames take 2,414 balls and k = 245; their share is at most 20.2 percent for all n from 12,001 to 400,000.
+   Repair: '(for n > 12,000 the frames alone take less than a quarter of the balls, so k ≥ 2)'
+
+11. [should fix] README.md, 'Not searched or not read'
+   Quote: Maehara's papers on frames of equal bars of 1991, 1992 and 2004
+   Why: The list leaves out the title closest to the claim about bars in space: H. Maehara and N. Tokushige, 'A spatial unit-bar-framework which is rigid and
+   triangle-free', Graphs and Combinatorics 12 (1996) 341-344, DOI 10.1007/BF01858467 (record confirmed at Crossref). Also, Solymosi and White report a 1991
+   frame by Maehara with 353 joints and 676 bars that is rigid but not infinitesimally rigid. They do not state its dimension; in the plane the usual count
+   would be 703.
+   Repair: Add the 1996 paper to the unread list and mention the 1991 frame as an earlier rigid frame of equal bars that is not infinitesimally rigid.
+
+12. [should fix] PROOF.md line 3
+   Quote: Not peer reviewed, not checked by a proof assistant.
+   Why: The README says clearly that no person has checked the mathematics. PROOF.md, which can be linked and read alone, does not.
+   Repair: Add: 'No person has checked it.'
+
+13. [cosmetic] PROOF.md, frames paragraph, lines 50-51
+   Quote: It has at least n + (√(36n − 8) − 1)/9 bars.
+   Why: 'It' refers to any frame, rigid or not. Only a rigid frame has that many bars.
+   Repair: 'If it is rigid, it has at least ...'
+
+14. [cosmetic] PROOF.md, frames paragraph, lines 53-54
+   Quote: The harps below are such frames too, so the two bounds hold for them as well.
+   Why: 'Them' reads as the harps, and harps alone do not cover n < 186 and n = 191; the row of tetrahedra is needed too. The reason is also missing.
+   Repair: 'The harps and the row of tetrahedra below are rigid as frames too, because rules (a) to (c) never use that balls are hard; so both bounds hold for
+   frames for every n ≥ 4.'
+
+15. [cosmetic] PROOF.md line 101
+   Quote: The lower constant 2/3 comes from the crudest counts: every junction has only three contacts, and every piece is as long as a straight row.
+   Why: The third crude count is missing: every string is taken to be as long as the longest one may be. That is the count that costs most, because string ends
+   have to be shared out among the junctions.
+   Repair: Add 'and every string is as long as the longest string may be'.
+
+16. [cosmetic] reviews/third_review.md line 3 and programs/check_harp.py (directions_tried)
+   Quote: Every error below was repaired before publication.
+   Why: The last remark, that only 202 of the 226 directions differ, was not repaired in the program: it still prints "directions_tried": 226. I also count 202
+   different lines.
+   Repair: Drop the repeated directions in plane_gaps, or write 'Every error that affects the text was repaired'.
+
+17. [cosmetic] programs/run_all.py docstring against README.md
+   Quote: takes about half a minute
+   Why: The README says about a minute. I measured 70 seconds with one thread per program.
+   Repair: Write 'about a minute' in both places.
+
+18. [cosmetic] README.md, 'Known before', second bullet
+   Quote: Rigid frames of equal bars: Solymosi and White ...; Dewar, Grasegger, La Porta, Legerský and Nixon
+   Why: The second paper also treats contact graphs of equal balls in space ('marble graphs'), which is the subject of this text. Its web version gives no
+   minimum number of contacts, so the claim 'Neither asks for the fewest bars' stands.
+   Repair: Add: 'the second also studies contact graphs of equal balls (marble graphs)'.
