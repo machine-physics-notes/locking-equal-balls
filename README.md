@@ -10,7 +10,9 @@ Put n equal hard balls together so that some of them touch, and let every touchi
 apart. How few touching pairs are enough to make the whole thing rigid? Counting equations suggests 3n − 6. The true number is about **one per ball,
 plus an extra that grows like the square root of n**. With C(n) for the smallest number of contacts, for every n ≥ 4
 
-    n + (√(36n − 8) − 1) / 9   ≤   C(n)   ≤   n + 28 √n,        and for large n    C(n) ≤ n + 5.66 √n + (smaller terms).
+    n + (√(36n − 8) − 1) / 9   ≤   C(n)   ≤   n + 28 √n
+
+    for large n:   C(n)   ≤   n + 5.66 √n + (smaller terms)
 
 The harps built here come down to 5.66 slowly: their extra is 19 √n at 10,000 balls and still 6.2 √n at 10,000,000,000.
 
@@ -59,8 +61,10 @@ What to keep in mind:
 Python 3.10 or newer with numpy.
 
     cd programs
-    python run_all.py                  # builds and checks 19 clusters, about a minute; ends with "19 of 19 as foretold"
-    python small_sizes.py              # the formulas for balls and contacts, and the constant 28 for every n up to 12,000; a few seconds
+    python run_all.py                  # builds and checks 19 clusters, about a minute;
+                                       # ends with "19 of 19 as foretold"
+    python small_sizes.py              # the formulas for balls and contacts, and the
+                                       # constant 28 for every n up to 12,000; seconds
     python make_harp.py 2500 my.json   # a harp of your own size (186 balls or more, except 191) ...
     python check_harp.py my.json       # ... and its check
 

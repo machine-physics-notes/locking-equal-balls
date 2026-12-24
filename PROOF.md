@@ -4,7 +4,9 @@ AI-generated (model: Claude Opus 5.6, by Anthropic), 2026-12-24. Not peer review
 
 **Theorem.** Let C(n) be the smallest number of contacts in a locked cluster of n equal hard balls. For every n ≥ 4
 
-    n + (√(36n − 8) − 1) / 9   ≤   C(n)   ≤   n + 28 √n,        and for large n    C(n) ≤ n + 4√2 √n + O(n^¼).
+    n + (√(36n − 8) − 1) / 9   ≤   C(n)   ≤   n + 28 √n
+
+    for large n:   C(n)   ≤   n + 4√2 √n + O(n^¼)
 
 ## Words
 
@@ -84,7 +86,9 @@ touching balls between two balls of a body belongs to it: it is as long as it ca
 
 **Count.** With k strings the balls and contacts are
 
-    n = 58 + 4L + 34R + 16W + 4RW + k(L − 1),      e = 189 + 12L + 108R + 48W + 4RW + kL,      x = 131 + 8L + 74R + 32W + k.
+    n =  58 +  4L +  34R + 16W + 4RW + k(L − 1)
+    e = 189 + 12L + 108R + 48W + 4RW + kL
+    x = 131 +  8L +  74R + 32W + k
 
 Every part is a solid box or a straight row, so one step more in L, R, W or k always adds the same number of balls and contacts while the other three stay fixed. (Which places the k strings take does not matter:
 two places are at least two ball diameters apart, so an inner ball of a string touches only its two neighbours in the string, and every string adds L − 1 balls and L contacts.) Both numbers are therefore linear in
