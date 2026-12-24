@@ -1,0 +1,27 @@
+What must come out.  Written before the runs that count, from the formulas; trial runs had been made to find programming errors.
+
+Harp with L links per string, R rails per frame, W string places per rail, k strings and t further balls:
+    balls     n = 58 + 4L + 34R + 16W + 4RW + k(L-1) + t
+    contacts  e = 189 + 12L + 108R + 48W + 4RW + kL + g(t),     g(t) = 3t for t < 4, g(t) = t + 2 otherwise,     2 <= k <= RW - 1,  t <= L - 2
+so the extra e - n is 131 + 8L + 74R + 32W + k + (at most 6).  For a wanted n the builder takes the shape with the smallest e.
+
+    kind             balls wanted     balls    contacts     state
+    ten_balls             10             10          23     locked   published cluster with one contact less than 3n - 6, a control
+    block                500            686        3373     locked   solid cube, a control
+    short_string         186            185         535     loose    one string is one ball short
+    strut_is_string      186            169         464     loose    the rod is replaced by one string
+    one_contact          186            183         518     loose    the far frame is held by one contact
+    short_string        1500           1465        2419     loose
+    strut_is_string     1500           1359        2018     loose
+    one_contact         1500           1463        2402     loose
+    harp                 186            186         537     locked   the smallest harp with two strings or more
+    harp                 333            333         829     locked   the first one below 2.5 n - 2.5
+    harp                 711            711        1421     locked   the first one below two contacts per ball
+    harp                1000           1000        1815     locked
+    harp                1001           1001        1816     locked
+    harp                1002           1002        1817     locked
+    harp                1003           1003        1818     locked
+    harp                1004           1004        1819     locked   five neighbouring sizes: every n can be hit
+    harp                2000           2000        3064     locked
+    harp                5000           5000        6488     locked
+    harp               10000          10000       11905     locked

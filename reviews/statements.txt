@@ -1,0 +1,26 @@
+WHAT THE TWO BLIND REVIEWERS WERE GIVEN, fixed on 2026-12-23 before they started
+
+QUESTION
+How few contacts can hold a cluster of equal hard balls rigid, when the number of balls is large?
+
+DEFINITIONS
+1. A cluster is n balls of diameter 1 in ordinary three-dimensional space, with centres p_1, ..., p_n and |p_i - p_j| >= 1 for all i != j.
+2. A contact is a pair with |p_i - p_j| = 1 exactly. Every such pair is a contact and must be counted.
+3. A motion is a family of positions p(t), 0 <= t <= 1, continuous in t, that starts at the given cluster. Every pair that is a contact at
+   t = 0 keeps distance exactly 1 for all t (contacts can roll and turn but never open), and every pair keeps distance at least 1.
+4. The cluster is rigid if in every motion all n(n-1)/2 distances stay constant.
+5. C(n) is the smallest number of contacts over all rigid clusters of n balls.
+Contacts are two-sided equality constraints. This is not the jamming model, where contacts may open, and there are no springs.
+
+RAW EVIDENCE
+A published computer enumeration (not proved complete) gives the smallest contact numbers of rigid clusters it found:
+n = 6: 12, 7: 15, 8: 18, 9: 21, 10: 23, 11: 25, 14: 33. For most small n the smallest number equals 3n - 6.
+
+STATEMENTS
+Each may be true or false. Some are false. Nobody will tell you which ones we expect to hold.
+S1. In a rigid cluster of n >= 4 balls, every ball with exactly two contacts touches its two neighbours at opposite ends of a diameter.
+S2. There is a constant c > 0 such that every rigid cluster of n >= 4 balls has at least n + c n^(2/3) contacts.
+S3. If a rigid cluster of n >= 4 balls has n + x contacts, then 4n <= 9x^2 + 2x + 1.
+S4. In every rigid cluster of n >= 4 balls, the balls with three or more contacts, together with the contacts between them, form a connected graph.
+S5. There is a constant c > 0 such that every rigid cluster of n >= 4 balls has at least n + c n^(1/2) contacts.
+S6. There is a constant K such that for every n >= 4 there is a rigid cluster of n balls with at most n + K n^(1/2) contacts.

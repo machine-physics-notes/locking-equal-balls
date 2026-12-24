@@ -1,0 +1,152 @@
+BLIND STUDY 1 - arguments (reviewer lens: proof)
+Files in this folder: build.py (exact-arithmetic verifier of the constructions), results.txt (its output).
+Nothing outside this folder was opened; no web search.
+
+NOTATION
+G = contact graph of the cluster (vertices = balls, edges = contacts), deg = degree in G,
+e = number of contacts, x = e - n.  V2 = balls with exactly 2 contacts, V3 = balls with >= 3 contacts,
+v = |V3|, H = graph induced by G on V3, r = number of connected components of H, e_H = number of edges of H.
+A motion may be composed with rigid motions of space; "rigid" = every motion keeps all distances.
+
+------------------------------------------------------------------------------------------
+LEMMA 0 (degrees).  In a rigid cluster with n >= 3 every ball has at least 2 contacts.
+Proof. A ball c with 0 contacts has all distances > 1, so it can be translated a little: a distance changes.
+A ball c with exactly 1 contact d can be rotated about p_d (keeps |p_c - p_d| = 1; every other distance from c
+is > 1 at t = 0, so stays >= 1 for small angles). Take any third ball q != c, d. The distance |p_c - q| is
+constant under ALL small rotations of p_c about p_d only if q = p_d, so some rotation changes it. QED
+
+------------------------------------------------------------------------------------------
+S1 - TRUE (proof).
+Let ball i have exactly two contacts a, b and suppose p_a, p_i, p_b are not collinear (so 1 <= |p_a-p_b| < 2).
+Rotate p_i about the axis L through p_a, p_b. Contacts i-a, i-b are kept; all other distances from i are > 1
+at t = 0, so small angles are a motion. For a point q the function angle -> |p_i(angle) - q|^2 is
+const - 2 p_i(angle).q', a non-constant sinusoid unless q lies on L. So rigidity forces ALL other n-3 >= 1
+balls onto L. Then all balls except i lie on the line L, with a, b adjacent on L (a ball strictly between
+them would be closer than 1 to one of them). There are >= 3 balls on L, so one of the two extreme balls on L,
+call it c, is neither a nor b. c does not touch i (i has only contacts a, b) and on L it can touch only its
+single neighbour on L. So deg(c) <= 1, contradicting Lemma 0 (n >= 4 >= 3). Hence p_a, p_i, p_b are collinear
+with |p_a - p_i| = |p_i - p_b| = 1, i.e. the two contact points are antipodal on ball i. QED
+
+CONSEQUENCE (chains).  V3 is non-empty (if all degrees were 2, every ball would be the midpoint of its two
+neighbours and the cluster would contain an infinite line).  The V2 balls split into "chains": maximal paths
+u, q_1, ..., q_k, w with q_j in V2 (k >= 1), u, w in V3, all on one straight segment, |p_u - p_w| = k + 1.
+Let m = number of chains.  Counting edges: e = e_H + sum over chains (k_c + 1) = e_H + (n - v) + m, so
+      x = e_H + m - v.                                   (1)
+Also 2x = sum_i (deg_i - 2) = sum over V3 (deg - 2) >= v, so
+      v <= 2x      (and x >= 1).                          (2)
+A chain is a "cable": for every d slightly smaller than k+1 the k interior balls can be placed, continuously
+in d, on a regular circular-arc polygon with k+1 unit sides and chord d (for d = k+1 it is the straight chain).
+
+------------------------------------------------------------------------------------------
+CUT LEMMA.  In a rigid cluster  diam(V3) <= v - r.
+Proof. Let H_1..H_r be the components of H with v_i balls. Any two balls of H_i are joined by a path of at most
+v_i - 1 unit steps, so for every unit vector f the projection I_i = f(H_i) lies in an interval of length
+<= v_i - 1. Take u, w in V3 with |p_w - p_u| = D = diam(V3) and f = (p_w - p_u)/D. If D > sum (v_i - 1) = v - r,
+the closed intervals I_i do not cover [f(u), f(w)], so there is a number h strictly between f(u) and f(w),
+outside every I_i and different from f(q) for every ball q. Every component of H lies entirely on one side of
+the plane f = h; call the sides "below" (contains u) and "above" (contains w). A chain whose two ends are on
+the same side lies on that side (it is a segment). Motion: every V3 ball above, and every chain with both ends
+above, is translated by -t f; everything below is fixed; a chain with ends a (below) and b (above) gets end
+distance d(t)^2 = l^2 - 2t f.(p_b - p_a) + t^2 < l^2 for small t > 0 because f.(p_b - p_a) > 0, and its interior
+balls are placed on the arc polygon above. All contacts are edges of H (both ends on one side, moved rigidly)
+or chain edges (kept at length 1). All non-contact pairs have distance > 1 at t = 0, hence >= 1 for small t.
+The distance |p_u - p_w| becomes D - t. So the cluster is not rigid. QED
+
+------------------------------------------------------------------------------------------
+S3 - TRUE (proof).   Claim: rigid, n >= 4, x = e - n  =>  4n <= 9x^2 + 2x + 1.
+Case A: no chains. Then n = v <= 2x by (2), and 8x <= 9x^2 + 2x + 1 because 9x^2 - 6x + 1 = (3x-1)^2 >= 0.
+Case B: chains exist. A chain with k interior balls has k + 1 = |p_u - p_w| <= diam(V3) <= v - r (Cut Lemma),
+so k <= v - r - 1 (and v - r - 1 >= 1). H has r components, so e_H >= v - r, and (1) gives m = x + v - e_H <= x + r.
+      n = v + sum k_c <= v + (x + r)(v - r - 1).
+The right side increases with v, and v <= 2x, so n <= 2x + (x + r)(2x - r - 1) =: g(r). g is a concave quadratic
+in r with maximum at r = (x-1)/2, where g = 2x + ((3x-1)/2)^2. Hence 4n <= 8x + (3x-1)^2 = 9x^2 + 2x + 1. QED
+Remark: S3 is exactly what this argument gives when r is left free. If S4 were true (r = 1) the same argument
+would give the stronger n <= 2x^2 + 2x - 2. Note 9x^2+2x+1 - 4(2x^2+2x-2) = (x-3)^2.
+
+S5 - TRUE (corollary of S3).  For x >= 1: 9x^2 + 2x + 1 <= 12x^2, so 4n <= 12x^2, x >= sqrt(n/3).
+Every rigid cluster of n >= 4 balls has at least n + 0.577 sqrt(n) contacts; precisely
+      contacts >= n + (sqrt(36n - 8) - 1)/9  =  n + (2/3) sqrt(n) - O(1).
+
+------------------------------------------------------------------------------------------
+CONSTRUCTION (used for S4, S6, S2).  All balls sit on sites of the face-centred cubic lattice with nearest-
+neighbour distance 1. Coordinates (s, t, z): z integer; s, t integers if z is even, half-integers if z is odd;
+position = (s, t, z/sqrt 2). With (X,Y,Z) = (2s,2t,z): 4 dist^2 = dX^2 + dY^2 + 2 dZ^2, which is >= 4 for any two
+distinct sites (no overlaps, automatically) and = 4 exactly for the 12 neighbours (+-1,0,0), (0,+-1,0),
+(+-1/2,+-1/2,+-1). The verifier works in these integers, so contact/non-contact is exact.
+Parameters M (length), c (columns per layer), h (extra layers), S = 2c + 4.
+ FRAME F (rigid part):
+  spine      : z=0: s in {0,-1}, t = -1..M+1;        z=-1: s in {-1/2,-3/2}, t = -1/2..M+1/2
+  crossbars  : z=0: t in {0,-1} resp. {M,M+1}, s = -1..S;  z=-1: t in {-1/2,-3/2} resp. {M+1/2,M+3/2}, s = -1/2..S-1/2
+  caps       : (-1/2,-1/2,1), (-1/2,M+1/2,1)
+  four posts : for i = 1..h, at the four corners: odd layer z=2i-1 a 2x2 block of half-integer sites,
+               even layer z=2i the 2x2 block {0,1} or {S-1,S} times {0,-1} or {M,M+1}
+  optional padding: extra balls continuing the spine beyond t = M+1, added one at a time.
+ TAUT PART:
+  rails  : for i = 1..h the straight rows (s, 0, 2i) and (s, M, 2i), s = 2..S-2, between post balls
+           (1,.,2i) and (S-1,.,2i)
+  chains : for i = 0..h and s = 3,5,...,2c+1 the straight columns (s, t, 2i), t = 1..M-1, between the crossbar
+           balls (i = 0) or rail balls (i >= 1) at t = 0 and t = M.
+ WHY IT IS RIGID.
+  (a) F is infinitesimally rigid as a bar framework: the six sites (0,0,0), (-1,0,0), (0,-1,0), (-1,-1,0),
+      (-1/2,-1/2,-1), (-1/2,-1/2,1) form a regular octahedron (12 bars, rank 12), and every other ball of F can be
+      added in an order in which it touches >= 3 already-added balls in 3 linearly independent directions
+      (a 3-valent addition preserves infinitesimal rigidity). The verifier finds such an order for every
+      instance (exact integer determinants) and cross-checks rank = 3|F| - 6 by SVD on small instances
+      (e.g. |F| = 108: rank 318 = 3*108 - 6). The pattern is periodic along each beam (per period of a beam the
+      order is R, T, Q, P with 3 contacts each), which is the proof for all sizes.
+      Infinitesimal rigidity => rigidity of the bar framework => in any motion of the cluster F moves as a
+      rigid body (a cluster motion keeps all contacts of F). Compose with rigid motions so that F is fixed.
+  (b) A straight row of unit steps between two fixed balls at distance equal to the number of steps is fixed
+      (equality in the triangle inequality). Rails are such rows between frame balls; chains are such rows
+      between frame balls or rail balls. The verifier runs this closure and reaches every ball.
+  So every ball is fixed: the cluster is rigid.
+ EXACT COUNTS (verified on 27 instances, fit residual 0, two hold-out instances exact), h >= 1, no padding:
+      n = 44 + 4M + 15c + 34h + cM + 3ch + cMh,      x = contacts - n = 87 + 8M + 33c + 74h + ch.
+  All non-frame balls have degree 2 except the rail balls under a chain (degree 3, T-junctions).
+
+S4 - FALSE (counterexample).  M = 4, c = 1, h = 1: n = 120 balls, 347 contacts, rigid by (a),(b)
+(frame of 108 balls, rank 318 = 3*108-6 checked two ways). The rail balls (3,0,2) and (3,4,2) have exactly
+3 contacts: two rail neighbours and one chain ball, all three of degree 2. So each of them is an isolated
+vertex of H; H has r = 3 components. (In larger instances r is of order ch: e.g. M=60,c=30,h=15 has r = 901.)
+Mechanism in one line: a taut chain may end on an interior ball of another taut chain; that ball gets 3 contacts
+and no neighbour with >= 3 contacts.
+
+S6 - TRUE (proof).  For n < 102 use the Boerdijk-Coxeter helix p_k = (r cos k th, r sin k th, k h),
+r = 3 sqrt3/10, th = arccos(-2/3), h = 1/sqrt10: |p_k - p_{k+j}| = 1 for j = 1,2,3 and
+|p_k - p_{k+j}|^2 >= j^2 h^2 >= 1.6 for j >= 4, so it is a cluster; each ball touches the previous three
+(a tetrahedron, 3 independent directions), so it is infinitesimally rigid with exactly 3n - 6 contacts.
+For n >= 102 take h = 1, c = M: n0(M) = 2M^2 + 22M + 78, x0(M) = 42M + 161. Choose the largest M >= 1 with
+n0(M) <= n and pad with n - n0(M) < n0(M+1) - n0(M) = 4M + 24 spine balls (each a 3-valent addition, each with
+at most 12 contacts, so each raises x by at most 11). Then x <= 161 + 42M + 11(4M + 24) = 425 + 86M and
+M <= sqrt(n/2), so x <= 425 + 61 sqrt(n) <= 103 sqrt(n) for n >= 102. For 4 <= n < 102: 2n - 6 <= 103 sqrt(n).
+So K = 103 works for every n >= 4 (crude constant; padding verified by the script for two instances).
+
+S2 - FALSE.  By S6 there are rigid clusters with at most n + 103 sqrt(n) contacts for every n; for any c > 0
+this is below n + c n^(2/3) as soon as n^(1/6) > 103/c.
+
+CONSISTENCY OF THE SIX VERDICTS.  S3 => S5; S6 => not S2; S5 and S6 together say C(n) - n = Theta(sqrt n);
+S1 is used in S3; S4 false is compatible with S3 (S3 was proved without connectivity) and is witnessed by the
+same family that proves S6.  The raw data (most small n at 3n - 6, some below) contradict nothing here.
+
+------------------------------------------------------------------------------------------
+BEST CONSTANTS REACHED
+ Lower:  C(n) >= n + (sqrt(36n - 8) - 1)/9   (all n >= 4),  i.e. (2/3) sqrt(n) asymptotically; >= n + sqrt(n/3).
+ Upper:  with n ~ c(h+1)M and x = 8M + c(h+1) + O(c + h): choosing c(h+1) ~ 8M and c ~ h gives
+         x = (4 sqrt2 + o(1)) sqrt(n) ~ 5.66 sqrt(n). From the exact formula: ratio x/sqrt(n) = 15.07 at
+         n = 7.2e4, 8.72 at n = 8.1e6, 6.63 at n = 8.0e8, 5.75 at n = 7.9e12, 5.667 at n = 7.9e16.
+         (convergence is slow because the end frames cost order n^(1/4).)
+         Explicitly built and verified instances: n = 31,394 with x = 3,117 (ratio 17.6); n = 50,818, x = 3,817 (16.9).
+ Where the 8 comes from: the spine is an isostatic lattice beam, 4 balls and 12 contacts per unit length.
+ Gap: factor about 8.5 between the constants 2/3 and 4 sqrt2.
+ NOT proved (heuristic only): a cheaper compression member. The Cut Lemma only forces components of H to
+ cover the width in every direction, cost >= 1/2 per unit length; a design "one spine of cost f per unit
+ length + chains parallel to it" gives 2 sqrt(f) sqrt(n), so between sqrt2 (f = 1/2) and 4 sqrt2 (f = 8).
+
+WHAT WOULD BREAK THESE ARGUMENTS (self-attack)
+ - S1/Lemma 0 need n >= 4 (n = 3: a triangle is rigid with non-antipodal contacts). Used only for n >= 4.
+ - Cut Lemma: needs every chain ball to have no contact besides its two chain neighbours (true: degree 2),
+   and needs the cutting plane to miss every component of H (ensured by the length count).
+ - S3 Case B uses k <= v - r - 1 for EVERY chain; this is the Cut Lemma applied to the two ends of the chain.
+ - Construction: non-overlap is automatic on lattice sites; unexpected extra contacts would only add bars
+   (never harm rigidity) and are counted exactly by the script.
+ - Infinitesimal rigidity => rigidity is the standard theorem for bar frameworks (not reproved here).
