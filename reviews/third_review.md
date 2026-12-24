@@ -2,7 +2,13 @@
 
 Line numbers refer to the text as it stood then; `harp_oracle.py` is today's `programs/check_harp.py`. Every error that affects the text or a verdict was repaired before publication.
 
-The reviewer was given the text, the programs and two planted statements (A false, B true) and was asked to break them.
+The reviewer was given the text, the programs and two planted statements (A false, B true) and was asked to break them. The two statements were:
+
+- A. "In every harp of the table, every rail ball is a junction."
+- B. "The one to three single leftover balls do not touch each other."
+
+Two expressions below are internal. "Spec line 40" is the line of our written task for the checking program that asks for the second program on the ten-ball control as well. "The frozen table" is the list of balls and contacts
+of the harps, fixed in writing before the checks.
 
 MODEL: Anthropic Claude Opus 5.6 | extended thinking: on | knowledge cutoff: October 2026 | tools: Read, Write, PowerShell with Python/numpy (own programs)
 

@@ -1,0 +1,16 @@
+WHAT IS IN THIS FOLDER
+
+All reviewers are AI models.  No person has reviewed this work.
+
+statements.txt      what the two blind sessions were given, word for word (S2 and S4 are the false ones)
+blind_A             proofs, programs and results of a session of Claude Fable 5.2 (Anthropic), as it wrote them
+blind_B             the same from a session of Claude Opus 5.6 (Anthropic).  Neither saw the other's work or ours.
+                    The words at the head of A are internal labels: "Blind study 1" is our name for this step, "reviewer lens: proof" says that this session was asked
+                    to put its main effort into proofs.
+third_review.md     a session of Claude Opus 5.6 that was asked to break the text and the programs, word for word
+fourth_review.txt   a further session of the same model, which followed the final proofs line by line, word for word
+
+In all four files line numbers and quotations refer to the texts as they stood then.  What was changed afterwards is said in the main page.
+
+A leftover from the third review: check_harp.py prints "directions_tried": 226, but only 202 of these directions are different from each other.  The repeated
+ones do no harm, they are tried twice.

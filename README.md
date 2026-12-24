@@ -24,7 +24,7 @@ ball; whether something cheaper can push is the open question at the end. Long s
 found here is a harp: about √n strings, each about √n balls long.
 The lower bound says that no other design can do better than about 0.67 √n.
 
-| balls | contacts in the harp built here | proved minimum | usual count 3n − 6 |
+| balls | contacts in the harp built here | proved: at least | usual count 3n − 6 |
 |---|---|---|---|
 | 333 | 829 | 346 | 993 |
 | 1,000 | 1,815 | 1,021 | 2,994 |
